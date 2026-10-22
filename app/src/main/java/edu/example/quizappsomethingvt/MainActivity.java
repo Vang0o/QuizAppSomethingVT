@@ -41,7 +41,7 @@ public class MainActivity extends AppCompatActivity {
         timer = findViewById(R.id.Timer);
         question = findViewById(R.id.Question);
         answer1 = findViewById(R.id.answer1);
-        answer2 = findViewById(R.id.answer2);   //need to fix timer
+        answer2 = findViewById(R.id.answer2);
 
         submitAnswer = findViewById(R.id.SubmitButton);
         myRadioGroup = findViewById(R.id.radioGroup);
@@ -56,7 +56,7 @@ public class MainActivity extends AppCompatActivity {
         loadQuestion(curQuestion);
 
         submitAnswer.setOnClickListener(v -> {
-            if (!answer1.isChecked() && !answer2.isChecked()) {
+            if (myRadioGroup.getCheckedRadioButtonId() == -1) {
                 Toast.makeText(MainActivity.this, "Please select an answer first!",
                         Toast.LENGTH_SHORT).show();
                 return;
@@ -66,7 +66,7 @@ public class MainActivity extends AppCompatActivity {
             QuestionManager currentQuestion = questions.get(curQuestion);
             boolean is1Selected = answer1.isChecked();
             int selectedOption = is1Selected ? 0 : 1;
-
+            //need to fix button
             boolean isCorrect = selectedOption == currentQuestion.getCorrectAnswer();
 
             if (isCorrect) {
@@ -86,7 +86,7 @@ public class MainActivity extends AppCompatActivity {
                 timer.stop();
                 Toast.makeText(MainActivity.this, "Quiz Complete! Score: " + score + "/" +
                         questions.size(), Toast.LENGTH_LONG).show();
-                submitAnswer.setEnabled(false);
+                        submitAnswer.setEnabled(false);
                 intent.putExtra("userScore", score);
                 startActivity(intent);
 
@@ -132,8 +132,7 @@ public class MainActivity extends AppCompatActivity {
         answer1.setText(currentQuestion.getAnswerOptions()[0]);
         answer2.setText(currentQuestion.getAnswerOptions()[1]);
 
-        answer1.setChecked(false);
-        answer2.setChecked(false);
+        myRadioGroup.clearCheck();
     }
 
 
