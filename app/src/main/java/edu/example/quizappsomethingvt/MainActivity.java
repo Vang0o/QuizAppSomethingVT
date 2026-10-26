@@ -25,6 +25,7 @@ public class MainActivity extends AppCompatActivity {
     RadioGroup myRadioGroup;
 
     Button submitAnswer;
+    Button hintButton;
 
 
     ArrayList<QuestionManager> questions;
@@ -42,6 +43,7 @@ public class MainActivity extends AppCompatActivity {
         question = findViewById(R.id.Question);
         answer1 = findViewById(R.id.answer1);
         answer2 = findViewById(R.id.answer2);
+        hintButton = findViewById(R.id.HintButton);
 
         submitAnswer = findViewById(R.id.SubmitButton);
         myRadioGroup = findViewById(R.id.radioGroup);
@@ -50,10 +52,16 @@ public class MainActivity extends AppCompatActivity {
 
         Intent intent = new Intent(MainActivity.this, ScoreResults.class);
 
-
         timer.start();
         createQuestions();
         loadQuestion(curQuestion);
+
+        hintButton.setOnClickListener(v1 -> {
+            Intent hintIntent = new Intent(MainActivity.this, Hint.class);
+            String currentHint = questions.get(curQuestion).getHint();
+            hintIntent.putExtra("questionHint", currentHint);
+            startActivity(hintIntent);
+        });
 
         submitAnswer.setOnClickListener(v -> {
             if (myRadioGroup.getCheckedRadioButtonId() == -1) {
@@ -62,11 +70,9 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
 
-
             QuestionManager currentQuestion = questions.get(curQuestion);
             boolean is1Selected = answer1.isChecked();
             int selectedOption = is1Selected ? 0 : 1;
-            //need to fix button
             boolean isCorrect = selectedOption == currentQuestion.getCorrectAnswer();
 
             if (isCorrect) {
@@ -113,7 +119,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void createQuestions() {
         questions = new ArrayList<>();
-        questions.add(new QuestionManager("Is Java an object-oriented programming language", new String[]{"True", "False"}, 0
+        questions.add(new QuestionManager("Is Java an object-oriented programming language", new String[]{"True", "False"}, 0, "hint"
         ));
         questions.add(new QuestionManager("How do you write comments in java", new String[]{"#", "//"}, 1
         ));

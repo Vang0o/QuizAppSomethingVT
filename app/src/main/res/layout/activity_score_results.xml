@@ -38,6 +38,18 @@
             android:textColor="#ff8c36"
             android:padding="10dp"
             android:textSize="40sp" />
+
+        <EditText
+            android:id="@+id/enterEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter Your Email"/>
+        <Button
+            android:id="@+id/emailButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Enter Email"/>
+
     </LinearLayout>
 
 </LinearLayout>

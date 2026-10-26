@@ -69,6 +69,16 @@
                 android:textColor="#ff8c36"
                 android:textSize="20sp"/>
         </RadioGroup>
+
+        <Button
+            android:id="@+id/HintButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="#42414d"
+            android:textColor="#ff8c36"
+            android:text="Hint" />
+
     </LinearLayout>
 
     <LinearLayout
