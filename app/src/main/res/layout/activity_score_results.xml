@@ -43,7 +43,9 @@
             android:id="@+id/enterEmail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Enter Your Email"/>
+            android:hint="Enter Your Email"
+            android:textColor="#6D5EE5"
+            android:textColorHint="#ff8c36"/>
         <Button
             android:id="@+id/emailButton"
             android:layout_width="wrap_content"

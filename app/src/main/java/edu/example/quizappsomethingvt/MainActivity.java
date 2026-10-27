@@ -1,6 +1,7 @@
 package edu.example.quizappsomethingvt;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.Chronometer;
 import android.widget.RadioButton;
@@ -22,6 +23,8 @@ public class MainActivity extends AppCompatActivity {
 
     RadioButton answer1;
     RadioButton answer2;
+    RadioButton answer3;
+    RadioButton answer4;
     RadioGroup myRadioGroup;
 
     Button submitAnswer;
@@ -43,6 +46,8 @@ public class MainActivity extends AppCompatActivity {
         question = findViewById(R.id.Question);
         answer1 = findViewById(R.id.answer1);
         answer2 = findViewById(R.id.answer2);
+        answer3 = findViewById(R.id.answer3);
+        answer4 = findViewById(R.id.answer4);
         hintButton = findViewById(R.id.HintButton);
 
         submitAnswer = findViewById(R.id.SubmitButton);
@@ -119,27 +124,38 @@ public class MainActivity extends AppCompatActivity {
 
     private void createQuestions() {
         questions = new ArrayList<>();
-        questions.add(new QuestionManager("Is Java an object-oriented programming language", new String[]{"True", "False"}, 0, "hint"
+        questions.add(new QuestionManager("Is Java an object-oriented programming language", new String[]{"True", "False"}, 0, "Almost everything in this language is treated as an object, from lists to custom data types."
         ));
-        questions.add(new QuestionManager("How do you write comments in java", new String[]{"#", "//"}, 1
+        questions.add(new QuestionManager("How do you write comments in java", new String[]{"#", "//", "/* */", "<!-- -->"}, 1
         ));
-        questions.add(new QuestionManager("Is a String a primitive data type", new String[]{"Yes", "No"}, 1));
+        questions.add(new QuestionManager("Is a String a primitive data type", new String[]{"Yes", "No"}, 1, "Primitive data types are the most basic, built-in building blocks of data that a programming language provides to store simple, single values directly in memory"));
         questions.add(new QuestionManager("How do you print Hello World", new String[]{"System.out.println(\"Hello World\");", "Print(\"Hello World\")"}, 0));
-        questions.add(new QuestionManager("Java supports multiple class inheritance, meaning a single class can directly extend multiple classes using the extends keyword", new String[]{"True", "False"}, 1));
+            questions.add(new QuestionManager("Java supports multiple class inheritance, meaning a single class can directly extend multiple classes using the extends keyword", new String[]{"True", "False"}, 1, "Think about the difference between extending a class and implementing interfaces. Java treats them very differently."));
     }
 
     private void loadQuestion(int index) {
-        if (index >= questions.size()) {
+
+        if (index < 0 || index >= questions.size()) {
             return;
         }
+
         QuestionManager currentQuestion = questions.get(index);
         question.setText(currentQuestion.getQuestionText());
 
-        answer1.setText(currentQuestion.getAnswerOptions()[0]);
-        answer2.setText(currentQuestion.getAnswerOptions()[1]);
+        String[] options = currentQuestion.getAnswerOptions();
 
+        answer1.setText(options[0]);
+        answer2.setText(options[1]);
+
+        if (options.length >= 4) {
+            answer3.setText(options[2]);
+            answer4.setText(options[3]);
+            answer3.setVisibility(View.VISIBLE);
+            answer4.setVisibility(View.VISIBLE);
+        } else {
+            answer3.setVisibility(View.GONE);
+            answer4.setVisibility(View.GONE);
+        }
         myRadioGroup.clearCheck();
     }
-
-
 }
