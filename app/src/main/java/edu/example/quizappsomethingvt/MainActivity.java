@@ -62,9 +62,11 @@ public class MainActivity extends AppCompatActivity {
         loadQuestion(curQuestion);
 
         hintButton.setOnClickListener(v1 -> {
+            long currentBase = timer.getBase();
             Intent hintIntent = new Intent(MainActivity.this, Hint.class);
             String currentHint = questions.get(curQuestion).getHint();
             hintIntent.putExtra("questionHint", currentHint);
+            hintIntent.putExtra("chronometerBase", currentBase);
             startActivity(hintIntent);
         });
 
@@ -76,8 +78,9 @@ public class MainActivity extends AppCompatActivity {
             }
 
             QuestionManager currentQuestion = questions.get(curQuestion);
-            boolean is1Selected = answer1.isChecked();
-            int selectedOption = is1Selected ? 0 : 1;
+            int checkedId = myRadioGroup.getCheckedRadioButtonId();
+            View radioButton = myRadioGroup.findViewById(checkedId);
+            int selectedOption = myRadioGroup.indexOfChild(radioButton);
             boolean isCorrect = selectedOption == currentQuestion.getCorrectAnswer();
 
             if (isCorrect) {
@@ -94,10 +97,12 @@ public class MainActivity extends AppCompatActivity {
                 answer2.setChecked(false);
                 loadQuestion(curQuestion);
             } else {
+                long elapsedTime = android.os.SystemClock.elapsedRealtime() - timer.getBase();
                 timer.stop();
                 Toast.makeText(MainActivity.this, "Quiz Complete! Score: " + score + "/" +
                         questions.size(), Toast.LENGTH_LONG).show();
                         submitAnswer.setEnabled(false);
+                intent.putExtra("elapsedTime", elapsedTime);
                 intent.putExtra("userScore", score);
                 startActivity(intent);
 

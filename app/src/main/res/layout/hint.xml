@@ -13,6 +13,22 @@
         android:orientation="horizontal"
         android:padding="8dp">
 
+    <Chronometer
+        android:id="@+id/Timer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:countDown="false"
+        android:textSize="30sp"
+        android:textColor="#6D5EE5" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

@@ -3,6 +3,7 @@ package edu.example.quizappsomethingvt;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.Chronometer;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -14,18 +15,23 @@ public class Hint extends AppCompatActivity {
 
         TextView hintTextView = findViewById(R.id.HintTextView);
         Button backButton = findViewById(R.id.BackButton);
+        Chronometer hintTimer = findViewById(R.id.Timer);
 
         String hintText = getIntent().getStringExtra("questionHint");
+        long baseTime = getIntent().getLongExtra("chronometerBase", android.os.SystemClock.elapsedRealtime());
 
         if (hintText != null) {
             hintTextView.setText(hintText);
+        } else {
+            hintTextView.setText("No hint available for this question.");
         }
 
+        hintTimer.setBase(baseTime);
+        hintTimer.start();
+
         backButton.setOnClickListener(v1 -> {
-            Intent mainIntent = new Intent(Hint.this, MainActivity.class);
-            startActivity(mainIntent);
+            hintTimer.stop();
+            finish();
         });
-
-
     }
 }
