@@ -105,11 +105,24 @@
 
         <Button
             android:id="@+id/SubmitButton"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:backgroundTint="#42414d"
+            android:text="Submit            Button "
+            android:textColor="#ff8c36"
+            android:layout_weight="1"/>
+
+        <Button
+            android:id="@+id/micButton"
+            android:layout_width="0dp"
+            android:layout_marginEnd="4dp"
+            android:layout_height="wrap_content"
+            android:text="Start Voice Command"
             android:backgroundTint="#42414d"
             android:textColor="#ff8c36"
-            android:text="Submit" />
+            android:layout_weight="1"
+            />
 
     </LinearLayout>
 

@@ -1,6 +1,12 @@
 package edu.example.quizappsomethingvt;
 
+import android.Manifest;
+import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
+import android.speech.RecognitionListener;
+import android.speech.RecognizerIntent;
+import android.speech.SpeechRecognizer;
 import android.view.View;
 import android.widget.Button;
 import android.widget.Chronometer;
@@ -10,10 +16,13 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 
 import java.util.ArrayList;
-import android.content.Intent;
+import java.util.Locale;
 
 
 public class MainActivity extends AppCompatActivity {
@@ -29,11 +38,16 @@ public class MainActivity extends AppCompatActivity {
 
     Button submitAnswer;
     Button hintButton;
+    Button micButton;
 
 
     ArrayList<QuestionManager> questions;
     int curQuestion;
     int score;
+
+    private SpeechRecognizer speechRecognizer;
+    private Intent recognizerIntent;
+    private static final int PERMISSION_REQUEST_CODE = 101;
 
 
     @Override
@@ -51,6 +65,7 @@ public class MainActivity extends AppCompatActivity {
         hintButton = findViewById(R.id.HintButton);
 
         submitAnswer = findViewById(R.id.SubmitButton);
+        micButton = findViewById(R.id.micButton);
         myRadioGroup = findViewById(R.id.radioGroup);
         score = 0;
         curQuestion = 0;
@@ -60,6 +75,16 @@ public class MainActivity extends AppCompatActivity {
         timer.start();
         createQuestions();
         loadQuestion(curQuestion);
+
+        speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this);
+        recognizerIntent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        recognizerIntent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        recognizerIntent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault());
+
+        setupSpeechListener();
+
+        micButton.setOnClickListener(v -> checkPermissionAndListen());
+
 
         hintButton.setOnClickListener(v1 -> {
             long currentBase = timer.getBase();
@@ -108,23 +133,105 @@ public class MainActivity extends AppCompatActivity {
 
             }
         });
+    }
 
+    private void checkPermissionAndListen() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
+                != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.RECORD_AUDIO}, PERMISSION_REQUEST_CODE);
+        } else {
+            startVoiceListening();
+        }
+    }
 
-//        question.setText("Is Java an object-oriented programming language?");
-//
-//        submitAnswer.setOnClickListener(v -> {
-//            if (!answer1.isChecked() && !answer2.isChecked()) {
-//                Toast.makeText(MainActivity.this, "Please select an answer first!", Toast.LENGTH_SHORT).show();
-//            }
-//            if(answer1.isChecked()) {
-//                Toast.makeText(MainActivity.this, "Correct!", Toast.LENGTH_LONG).show();
-//            } else {
-//                Toast.makeText(MainActivity.this, "Wrong!", Toast.LENGTH_LONG).show();
-//            }
-//            timer.stop();
-//        });
+    private void startVoiceListening() {
+        micButton.setText("Listening...");
+        speechRecognizer.startListening(recognizerIntent);
+    }
+    private void setupSpeechListener() {
+        speechRecognizer.setRecognitionListener(new RecognitionListener() {
+            @Override
+            public void onReadyForSpeech(Bundle params) {}
 
+            @Override
+            public void onBeginningOfSpeech() {}
 
+            @Override
+            public void onRmsChanged(float rmsdB) {}
+
+            @Override
+            public void onBufferReceived(byte[] buffer) {}
+
+            @Override
+            public void onEndOfSpeech() {
+                micButton.setText("Start Voice Command");
+            }
+
+            @Override
+            public void onError(int error) {
+                micButton.setText("Start Voice Command");
+                Toast.makeText(MainActivity.this, "Error listening, try again.", Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onResults(Bundle results) {
+                ArrayList<String> matches = results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+                if (matches != null && !matches.isEmpty()) {
+                    String spokenText = matches.get(0).toLowerCase(Locale.ROOT).trim();
+                    processVoiceCommand(spokenText);
+                }
+            }
+
+            @Override
+            public void onPartialResults(Bundle partialResults) {}
+
+            @Override
+            public void onEvent(int eventType, Bundle params) {}
+        });
+    }
+
+    private void processVoiceCommand(String command) {
+        if (command.contains("one") || command.contains("first")) {
+            answer1.setChecked(true);
+            Toast.makeText(this, "Selected Option 1", Toast.LENGTH_SHORT).show();
+        } else if (command.contains("two") || command.contains("second")) {
+            answer2.setChecked(true);
+            Toast.makeText(this, "Selected Option 2", Toast.LENGTH_SHORT).show();
+        } else if (command.contains("three") || command.contains("third") && answer3.getVisibility() == View.VISIBLE) {
+            answer3.setChecked(true);
+            Toast.makeText(this, "Selected Option 3", Toast.LENGTH_SHORT).show();
+        } else if (command.contains("four") || command.contains("fourth") && answer4.getVisibility() == View.VISIBLE) {
+            answer4.setChecked(true);
+            Toast.makeText(this, "Selected Option 4", Toast.LENGTH_SHORT).show();
+        }
+        else if (command.contains("submit") || command.contains("next") || command.contains("done")) {
+            submitAnswer.performClick();
+        }
+        else if (command.contains("hint") || command.contains("help")) {
+            hintButton.performClick();
+        } else {
+            Toast.makeText(this, "Command not recognized: \"" + command + "\"", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == PERMISSION_REQUEST_CODE && grantResults.length > 0) {
+            if (grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                startVoiceListening();
+            } else {
+                Toast.makeText(this, "Microphone permission denied.", Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (speechRecognizer != null) {
+            speechRecognizer.destroy();
+        }
     }
 
     private void createQuestions() {
