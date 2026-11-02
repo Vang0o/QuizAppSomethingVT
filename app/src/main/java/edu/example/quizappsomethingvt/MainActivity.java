@@ -207,7 +207,7 @@ public class MainActivity extends AppCompatActivity {
         else if (command.contains("submit") || command.contains("next") || command.contains("done")) {
             submitAnswer.performClick();
         }
-        else if (command.contains("hint") || command.contains("help")) {
+        else if (command.contains("hint") || command.contains("help") || command.contains("poop")) {
             hintButton.performClick();
         } else {
             Toast.makeText(this, "Command not recognized: \"" + command + "\"", Toast.LENGTH_SHORT).show();
