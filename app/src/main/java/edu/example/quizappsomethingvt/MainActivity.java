@@ -40,7 +40,6 @@ public class MainActivity extends AppCompatActivity {
     Button hintButton;
     Button micButton;
 
-
     ArrayList<QuestionManager> questions;
     int curQuestion;
     int score;
@@ -85,7 +84,6 @@ public class MainActivity extends AppCompatActivity {
 
         micButton.setOnClickListener(v -> checkPermissionAndListen());
 
-
         hintButton.setOnClickListener(v1 -> {
             long currentBase = timer.getBase();
             Intent hintIntent = new Intent(MainActivity.this, Hint.class);
@@ -97,7 +95,7 @@ public class MainActivity extends AppCompatActivity {
 
         submitAnswer.setOnClickListener(v -> {
             if (myRadioGroup.getCheckedRadioButtonId() == -1) {
-                Toast.makeText(MainActivity.this, "Please select an answer first!",
+                Toast.makeText(MainActivity.this, getString(R.string.select_answer_first),
                         Toast.LENGTH_SHORT).show();
                 return;
             }
@@ -110,9 +108,9 @@ public class MainActivity extends AppCompatActivity {
 
             if (isCorrect) {
                 score++;
-                Toast.makeText(MainActivity.this, "Correct!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(MainActivity.this, getString(R.string.correct), Toast.LENGTH_SHORT).show();
             } else {
-                Toast.makeText(MainActivity.this, "Wrong!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(MainActivity.this, getString(R.string.wrong), Toast.LENGTH_SHORT).show();
             }
 
             curQuestion++;
@@ -124,13 +122,13 @@ public class MainActivity extends AppCompatActivity {
             } else {
                 long elapsedTime = android.os.SystemClock.elapsedRealtime() - timer.getBase();
                 timer.stop();
-                Toast.makeText(MainActivity.this, "Quiz Complete! Score: " + score + "/" +
-                        questions.size(), Toast.LENGTH_LONG).show();
-                        submitAnswer.setEnabled(false);
+                Toast.makeText(MainActivity.this,
+                        getString(R.string.quiz_complete, score, questions.size()),
+                        Toast.LENGTH_LONG).show();
+                submitAnswer.setEnabled(false);
                 intent.putExtra("elapsedTime", elapsedTime);
                 intent.putExtra("userScore", score);
                 startActivity(intent);
-
             }
         });
     }
@@ -145,9 +143,10 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void startVoiceListening() {
-        micButton.setText("Listening...");
+        micButton.setText(getString(R.string.listening));
         speechRecognizer.startListening(recognizerIntent);
     }
+
     private void setupSpeechListener() {
         speechRecognizer.setRecognitionListener(new RecognitionListener() {
             @Override
@@ -164,13 +163,13 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void onEndOfSpeech() {
-                micButton.setText("Start Voice Command");
+                micButton.setText(getString(R.string.start_voice_command));
             }
 
             @Override
             public void onError(int error) {
-                micButton.setText("Start Voice Command");
-                Toast.makeText(MainActivity.this, "Error listening, try again.", Toast.LENGTH_SHORT).show();
+                micButton.setText(getString(R.string.start_voice_command));
+                Toast.makeText(MainActivity.this, getString(R.string.error_listening), Toast.LENGTH_SHORT).show();
             }
 
             @Override
@@ -190,27 +189,28 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    private void selectOption(RadioButton option, int optionNumber) {
+        option.setChecked(true);
+        Toast.makeText(this, getString(R.string.selected_option_n, optionNumber), Toast.LENGTH_SHORT).show();
+    }
+
     private void processVoiceCommand(String command) {
         if (command.contains("one") || command.contains("first")) {
-            answer1.setChecked(true);
-            Toast.makeText(this, "Selected Option 1", Toast.LENGTH_SHORT).show();
+            selectOption(answer1, 1);
         } else if (command.contains("two") || command.contains("second")) {
-            answer2.setChecked(true);
-            Toast.makeText(this, "Selected Option 2", Toast.LENGTH_SHORT).show();
-        } else if (command.contains("three") || command.contains("third") && answer3.getVisibility() == View.VISIBLE) {
-            answer3.setChecked(true);
-            Toast.makeText(this, "Selected Option 3", Toast.LENGTH_SHORT).show();
-        } else if (command.contains("four") || command.contains("fourth") && answer4.getVisibility() == View.VISIBLE) {
-            answer4.setChecked(true);
-            Toast.makeText(this, "Selected Option 4", Toast.LENGTH_SHORT).show();
-        }
-        else if (command.contains("submit") || command.contains("next") || command.contains("done")) {
+            selectOption(answer2, 2);
+        } else if ((command.contains("three") || command.contains("third"))
+                && answer3.getVisibility() == View.VISIBLE) {
+            selectOption(answer3, 3);
+        } else if ((command.contains("four") || command.contains("fourth"))
+                && answer4.getVisibility() == View.VISIBLE) {
+            selectOption(answer4, 4);
+        } else if (command.contains("submit") || command.contains("next") || command.contains("done")) {
             submitAnswer.performClick();
-        }
-        else if (command.contains("hint") || command.contains("help") || command.contains("poop")) {
+        } else if (command.contains("hint") || command.contains("help") || command.contains("poop")) {
             hintButton.performClick();
         } else {
-            Toast.makeText(this, "Command not recognized: \"" + command + "\"", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.command_not_recognized, command), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -221,7 +221,7 @@ public class MainActivity extends AppCompatActivity {
             if (grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 startVoiceListening();
             } else {
-                Toast.makeText(this, "Microphone permission denied.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.mic_permission_denied), Toast.LENGTH_SHORT).show();
             }
         }
     }
@@ -236,17 +236,22 @@ public class MainActivity extends AppCompatActivity {
 
     private void createQuestions() {
         questions = new ArrayList<>();
-        questions.add(new QuestionManager("Is Java an object-oriented programming language", new String[]{"True", "False"}, 0, "Almost everything in this language is treated as an object, from lists to custom data types."
-        ));
-        questions.add(new QuestionManager("How do you write comments in java", new String[]{"#", "//", "/* */", "<!-- -->"}, 1
-        ));
-        questions.add(new QuestionManager("Is a String a primitive data type", new String[]{"Yes", "No"}, 1, "Primitive data types are the most basic, built-in building blocks of data that a programming language provides to store simple, single values directly in memory"));
-        questions.add(new QuestionManager("How do you print Hello World", new String[]{"System.out.println(\"Hello World\");", "Print(\"Hello World\")"}, 0));
-            questions.add(new QuestionManager("Java supports multiple class inheritance, meaning a single class can directly extend multiple classes using the extends keyword", new String[]{"True", "False"}, 1, "Think about the difference between extending a class and implementing interfaces. Java treats them very differently."));
+        questions.add(new QuestionManager("Is Java an object-oriented programming language",
+                new String[]{getString(R.string.answer_true), getString(R.string.answer_false)}, 0,
+                "Almost everything in this language is treated as an object, from lists to custom data types."));
+        questions.add(new QuestionManager("How do you write comments in java",
+                new String[]{"#", "//", "/* */", "<!-- -->"}, 1));
+        questions.add(new QuestionManager("Is a String a primitive data type",
+                new String[]{getString(R.string.answer_yes), getString(R.string.answer_no)}, 1,
+                "Primitive data types are the most basic, built-in building blocks of data that a programming language provides to store simple, single values directly in memory."));
+        questions.add(new QuestionManager("How do you print Hello World",
+                new String[]{"System.out.println(\"Hello World\");", "Print(\"Hello World\")"}, 0));
+        questions.add(new QuestionManager("Java supports multiple class inheritance, meaning a single class can directly extend multiple classes using the extends keyword",
+                new String[]{getString(R.string.answer_true), getString(R.string.answer_false)}, 1,
+                "Think about the difference between extending a class and implementing interfaces. Java treats them very differently."));
     }
 
     private void loadQuestion(int index) {
-
         if (index < 0 || index >= questions.size()) {
             return;
         }

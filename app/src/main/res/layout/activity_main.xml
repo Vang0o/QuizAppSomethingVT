@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -34,7 +35,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="Topic Quiz"
+            android:text="@string/topic_quiz"
             android:textColor="#ff8c36"
             android:padding="10dp"
             android:textSize="20sp" />
@@ -45,7 +46,8 @@
         android:layout_height="wrap_content"
         android:layout_weight="4"
         android:gravity="top|left"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        tools:ignore="RtlHardcoded">
 
         <RadioGroup
             android:id="@+id/radioGroup"
@@ -57,7 +59,7 @@
                 android:id="@+id/answer1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="True"
+                android:text="@string/answer_true"
                 android:textColor="#ff8c36"
                 android:textSize="20sp"/>
 
@@ -65,7 +67,7 @@
                 android:id="@+id/answer2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="False"
+                android:text="@string/answer_false"
                 android:textColor="#ff8c36"
                 android:textSize="20sp"/>
 
@@ -93,7 +95,7 @@
             android:layout_marginTop="16dp"
             android:backgroundTint="#42414d"
             android:textColor="#ff8c36"
-            android:text="Hint" />
+            android:text="@string/hint" />
 
     </LinearLayout>
 
@@ -109,7 +111,7 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="4dp"
             android:backgroundTint="#42414d"
-            android:text="Submit            Button "
+            android:text="@string/submit_button"
             android:textColor="#ff8c36"
             android:layout_weight="1"/>
 
@@ -118,7 +120,7 @@
             android:layout_width="0dp"
             android:layout_marginEnd="4dp"
             android:layout_height="wrap_content"
-            android:text="Start Voice Command"
+            android:text="@string/start_voice_command"
             android:backgroundTint="#42414d"
             android:textColor="#ff8c36"
             android:layout_weight="1"

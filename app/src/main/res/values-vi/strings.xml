@@ -1,0 +1,28 @@
+<resources>
+    <!-- App / shared labels -->
+    <string name="app_name">QuizAppSomethingVT</string>
+    <string name="topic_quiz">Java Quiz</string>
+    <string name="hint">Gợi ý</string>
+    <string name="submit_button">Nộp</string>
+    <string name="start_voice_command">Bắt đầu lệnh giọng nói</string>
+    <string name="quiz_hint">Gợi ý bài kiểm tra</string>
+    <string name="no_hint_available">Không có gợi ý</string>
+    <string name="back_to_quiz">Quay lại bài kiểm tra</string>
+    <string name="enter_your_email">Nhập email của bạn</string>
+    <string name="enter_email">Nhập email</string>
+    <string name="score">Điểm</string>
+    <string name="your_score_is">Điểm của bạn là</string>
+    <string name="listening">Đang nghe…</string>
+    <string name="select_answer_first">Vui lòng chọn một đáp án trước!</string>
+    <string name="correct">Chính xác!</string>
+    <string name="wrong">Sai rồi!</string>
+    <string name="quiz_complete">Hoàn thành! Điểm: %1$d/%2$d</string>
+    <string name="selected_option_n">Đã chọn phương án %1$d</string>
+    <string name="command_not_recognized">Không nhận dạng được lệnh: \"%1$s\"</string>
+    <string name="error_listening">Lỗi nghe, thử lại.</string>
+    <string name="mic_permission_denied">Quyền micrô bị từ chối.</string>
+    <string name="answer_true">Đúng</string>
+    <string name="answer_false">Sai</string>
+    <string name="answer_yes">Có</string>
+    <string name="answer_no">Không</string>
+</resources>

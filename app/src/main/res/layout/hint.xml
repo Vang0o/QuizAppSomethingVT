@@ -32,7 +32,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Quiz Hint"
+            android:text="@string/quiz_hint"
             android:textSize="24sp"
             android:textStyle="bold"
             android:textColor="#6D5EE5" />
@@ -50,7 +50,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="[hint]"
+            android:text="@string/no_hint_available"
             android:textColor="#ff8c36"
             android:padding="10dp"
             android:textSize="20sp" />
@@ -68,7 +68,7 @@
             android:layout_height="wrap_content"
             android:backgroundTint="#42414d"
             android:textColor="#ff8c36"
-            android:text="Back to Quiz" />
+            android:text="@string/back_to_quiz" />
 
     </LinearLayout>
 

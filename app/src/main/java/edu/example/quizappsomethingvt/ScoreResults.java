@@ -58,10 +58,5 @@ public class ScoreResults extends AppCompatActivity {
                 Toast.makeText(this, "No email app found on this device", Toast.LENGTH_SHORT).show();
             }
         });
-
-
-
-
-
         }
     }

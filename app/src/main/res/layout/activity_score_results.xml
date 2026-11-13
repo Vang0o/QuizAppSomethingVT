@@ -17,7 +17,7 @@
             android:id="@+id/Title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Score"
+            android:text="@string/score"
             android:textSize="60sp"
             android:textColor="#6D5EE5" />
     </LinearLayout>
@@ -34,7 +34,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="Your Score is"
+            android:text="@string/your_score_is"
             android:textColor="#ff8c36"
             android:padding="10dp"
             android:textSize="40sp" />
@@ -43,14 +43,14 @@
             android:id="@+id/enterEmail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Enter Your Email"
+            android:hint="@string/enter_your_email"
             android:textColor="#6D5EE5"
             android:textColorHint="#ff8c36"/>
         <Button
             android:id="@+id/emailButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Enter Email"/>
+            android:text="@string/enter_email"/>
 
     </LinearLayout>
 
