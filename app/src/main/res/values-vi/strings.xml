@@ -25,4 +25,6 @@
     <string name="answer_false">Sai</string>
     <string name="answer_yes">Có</string>
     <string name="answer_no">Không</string>
+    <string name="start_quiz">Bắt đầu bài kiểm tra</string>
+    <string name="change_language">Đổi ngôn ngữ</string>
 </resources>

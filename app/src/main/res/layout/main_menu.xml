@@ -30,7 +30,7 @@
         android:layout_marginTop="32dp"
         android:backgroundTint="#42414d"
         android:textColor="#ff8c36"
-        android:text="Start Quiz" />
+        android:text="@string/start_quiz" />
 
     <Button
         android:id="@+id/changeLanguageButton"
@@ -40,6 +40,6 @@
         android:layout_marginTop="16dp"
         android:backgroundTint="#42414d"
         android:textColor="#ff8c36"
-        android:text="Change Language" />
+        android:text="@string/change_language" />
 
 </LinearLayout>
