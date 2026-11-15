@@ -1,5 +1,6 @@
 package edu.example.quizappsomethingvt;
 
+import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
@@ -30,14 +31,16 @@ public class ScoreResults extends AppCompatActivity {
 
         Intent intent = getIntent();
         int score = intent.getIntExtra("userScore", 0);
+        long timeMs = intent.getLongExtra("elapsedTime", 0);
         int total = 5;
+        long timeSeconds = Math.round(timeMs / 1000.0);
 
         ScoreDisplay = findViewById(R.id.ScoreDisplay);
         enterEmail = findViewById(R.id.enterEmail);
         emailButton = findViewById(R.id.emailButton);
 
         ScoreDisplay = findViewById(R.id.ScoreDisplay);
-        ScoreDisplay.setText("Your Score:" + score);
+        ScoreDisplay.setText(getString(R.string.score_line, score, total, timeSeconds));
 
         emailButton.setOnClickListener(v -> {
             String userEmailInput = enterEmail.getText().toString().trim();
@@ -51,7 +54,7 @@ public class ScoreResults extends AppCompatActivity {
             emailIntent.setData(Uri.parse("mailto:")); // Restricts apps to email clients only
             emailIntent.putExtra(Intent.EXTRA_EMAIL, new String[]{userEmailInput});
             emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Quiz App Score");
-            emailIntent.putExtra(Intent.EXTRA_TEXT, "I scored " + score + " out of " + total + ".");
+            emailIntent.putExtra(Intent.EXTRA_TEXT, "I scored " + score + " out of " + total + "." + "/n With a time of " + timeSeconds);
             try {
                 startActivity(emailIntent);
             } catch (ActivityNotFoundException e) {

@@ -236,16 +236,14 @@ public class MainActivity extends AppCompatActivity {
 
     private void createQuestions() {
         questions = new ArrayList<>();
-        questions.add(new QuestionManager("Is Java an object-oriented programming language",
-                new String[]{getString(R.string.answer_true), getString(R.string.answer_false)}, 0,
+        questions.add(new QuestionManager("Is Java an object-oriented programming language", new String[]{getString(R.string.answer_true), getString(R.string.answer_false)}, 0,
                 "Almost everything in this language is treated as an object, from lists to custom data types."));
-        questions.add(new QuestionManager("How do you write comments in java",
-                new String[]{"#", "//", "/* */", "<!-- -->"}, 1));
-        questions.add(new QuestionManager("Is a String a primitive data type",
-                new String[]{getString(R.string.answer_yes), getString(R.string.answer_no)}, 1,
+        questions.add(new QuestionManager("How do you write comments in java", new String[]{"#", "//", "/* */", "<!-- -->"}, 1,
+                "Java comments include slashes"));
+        questions.add(new QuestionManager("Is a String a primitive data type", new String[]{getString(R.string.answer_yes), getString(R.string.answer_no)}, 1,
                 "Primitive data types are the most basic, built-in building blocks of data that a programming language provides to store simple, single values directly in memory."));
-        questions.add(new QuestionManager("How do you print Hello World",
-                new String[]{"System.out.println(\"Hello World\");", "Print(\"Hello World\")"}, 0));
+        questions.add(new QuestionManager("How do you print Hello World", new String[]{"System.out.println(\"Hello World\");", "Print('Hello World')"}, 0
+        ,"Java uses double quotations"));
         questions.add(new QuestionManager("Java supports multiple class inheritance, meaning a single class can directly extend multiple classes using the extends keyword",
                 new String[]{getString(R.string.answer_true), getString(R.string.answer_false)}, 1,
                 "Think about the difference between extending a class and implementing interfaces. Java treats them very differently."));

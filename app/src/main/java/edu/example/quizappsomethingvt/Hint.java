@@ -37,8 +37,3 @@ public class Hint extends AppCompatActivity {
 }
 
 
-//Ideas for special feature android studio
-// 1. Voice Controls (say something and something happens)
-// 2. Animation
-// 3. different types of quizzes (drag and drop, free response)
-// 4. Loop Visualizers
