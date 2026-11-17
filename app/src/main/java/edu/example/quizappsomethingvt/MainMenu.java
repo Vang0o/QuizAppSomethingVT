@@ -2,6 +2,7 @@ package edu.example.quizappsomethingvt;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.speech.RecognizerIntent;
 import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
@@ -32,12 +33,23 @@ public class MainMenu extends AppCompatActivity {
         changeLanguageButton.setOnClickListener(v2 -> {
             LocaleListCompat currentLocales = AppCompatDelegate.getApplicationLocales();
             boolean isVietnamese = !currentLocales.isEmpty() && currentLocales.toLanguageTags().contains("vi");
+            String languageTag;
 
             if (isVietnamese) {
-                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("en"));
+                languageTag = "en-US";
+                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(languageTag));
             } else {
-                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("vi"));
+                languageTag = "vi-VN";
+                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(languageTag));
             }
+
+            // Prepare the RecognizerIntent
+            Intent speechIntent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+            speechIntent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+            speechIntent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag);
+            speechIntent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak now...");
+
+            startActivity(speechIntent);
         });
     }
 

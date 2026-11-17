@@ -18,6 +18,7 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
@@ -78,7 +79,8 @@ public class MainActivity extends AppCompatActivity {
         speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this);
         recognizerIntent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         recognizerIntent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-        recognizerIntent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault());
+        String languageTag = AppCompatDelegate.getApplicationLocales().toLanguageTags();
+        recognizerIntent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag);
 
         setupSpeechListener();
 
@@ -195,19 +197,19 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void processVoiceCommand(String command) {
-        if (command.contains("one") || command.contains("first")) {
+        if (command.contains("one") || command.contains("first") || command.contains("một")) {
             selectOption(answer1, 1);
-        } else if (command.contains("two") || command.contains("second")) {
+        } else if (command.contains("two") || command.contains("second") || command.contains("hai")) {
             selectOption(answer2, 2);
-        } else if ((command.contains("three") || command.contains("third"))
+        } else if ((command.contains("three") || command.contains("third") || command.contains("ba"))
                 && answer3.getVisibility() == View.VISIBLE) {
             selectOption(answer3, 3);
-        } else if ((command.contains("four") || command.contains("fourth"))
+        } else if ((command.contains("four") || command.contains("fourth") || command.contains("bốn"))
                 && answer4.getVisibility() == View.VISIBLE) {
             selectOption(answer4, 4);
-        } else if (command.contains("submit") || command.contains("next") || command.contains("done")) {
+        } else if (command.contains("submit") || command.contains("next") || command.contains("done") || command.contains("Nộp")) {
             submitAnswer.performClick();
-        } else if (command.contains("hint") || command.contains("help") || command.contains("poop")) {
+        } else if (command.contains("hint") || command.contains("help") || command.contains("poop") || command.contains("Gợi ý")) {
             hintButton.performClick();
         } else {
             Toast.makeText(this, getString(R.string.command_not_recognized, command), Toast.LENGTH_SHORT).show();
