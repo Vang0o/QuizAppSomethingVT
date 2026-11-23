@@ -43,7 +43,7 @@ public class MainActivity extends AppCompatActivity {
 
     ArrayList<QuestionManager> questions;
     int curQuestion;
-    int score;
+     int score;
 
     private SpeechRecognizer speechRecognizer;
     private Intent recognizerIntent;
@@ -211,6 +211,10 @@ public class MainActivity extends AppCompatActivity {
             submitAnswer.performClick();
         } else if (command.contains("hint") || command.contains("help") || command.contains("poop") || command.contains("Gợi ý")) {
             hintButton.performClick();
+        } else if (command.contains("dad joke") || command.contains("bored")) {
+            Intent intent = new Intent(MainActivity.this, DailyJoke.class);
+            intent.putExtra("chronometerBase", timer.getBase());
+            startActivity(intent);
         } else {
             Toast.makeText(this, getString(R.string.command_not_recognized, command), Toast.LENGTH_SHORT).show();
         }
