@@ -24,6 +24,7 @@ public class DailyJoke extends AppCompatActivity {
 
         jokeDisplay = findViewById(R.id.joke);
         backButton = findViewById(R.id.backButton);
+        timer = findViewById(R.id.timer);
 
         long baseTime = getIntent().getLongExtra("chronometerBase", android.os.SystemClock.elapsedRealtime());
         timer.setBase(baseTime);
@@ -35,19 +36,19 @@ public class DailyJoke extends AppCompatActivity {
         });
 
 
-        jokes.add("Why do programmers always where glasses? /nThey can't see C#");
-        jokes.add("Whats a object oriented way to become wealthy /nInheritance");
-        jokes.add("Why do programmers use dark mode /nLight attracts bugs");
-        jokes.add("Why did the Boolean break up with the integer? /nHe wasn't her type");
-        jokes.add("Why don't Java developers code front end? /n They didn't get the script");
-        jokes.add("Whats a Spanish Speakers favorite programming language? /nSi++");
-        jokes.add("Why do programmers like spiders? /nBecause they're good at web design");
-        jokes.add("Why do programmers like spiders? /nThey get rid of bugs");
-        jokes.add("Why can't you hide your motives from a android developer? /n Because they know your intents");
-        jokes.add("Where do dads store there code? /nA dadabase");
-        jokes.add("What do programmers call a baking competition? /nA python");
-        jokes.add("Why did the programmer quit his job? /n He couldn't get arrays");
-        jokes.add("Whats a programmers favorite room? /n a CLASS room");
+        jokes.add("Why do programmers always where glasses? \nThey can't see C#");
+        jokes.add("Whats a object oriented way to become wealthy \nInheritance");
+        jokes.add("Why do programmers use dark mode \nLight attracts bugs");
+        jokes.add("Why did the Boolean break up with the integer? \nHe wasn't her type");
+        jokes.add("Why don't Java developers code front end? \n They didn't get the script");
+        jokes.add("Whats a Spanish Speakers favorite programming language? \nSi++");
+        jokes.add("Why do programmers like spiders? \nBecause they're good at web design");
+        jokes.add("Why do programmers like spiders? \nThey get rid of bugs");
+        jokes.add("Why can't you hide your motives from a android developer? \n Because they know your intents");
+        jokes.add("Where do dads store there code? \nA dadabase");
+        jokes.add("What do programmers call a baking competition? \nA python");
+        jokes.add("Why did the programmer quit his job? \n He couldn't get arrays");
+        jokes.add("Whats a programmers favorite room? \n a CLASS room");
 
 
         int randomNum = 0;
