@@ -2,6 +2,7 @@ package edu.example.quizappsomethingvt;
 
 import android.Manifest;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.speech.RecognitionListener;
@@ -112,7 +113,12 @@ public class MainActivity extends AppCompatActivity {
                 score++;
                 Toast.makeText(MainActivity.this, getString(R.string.correct), Toast.LENGTH_SHORT).show();
             } else {
-                Toast.makeText(MainActivity.this, getString(R.string.wrong), Toast.LENGTH_SHORT).show();
+                SharedPreferences prefs = getSharedPreferences("settingsPrefs", MODE_PRIVATE);
+                boolean showAnswer = prefs.getBoolean("show_answer", true);
+                if (showAnswer) {
+                    String wrongMessage = getString(R.string.wrong);
+                    Toast.makeText(MainActivity.this, wrongMessage, Toast.LENGTH_LONG).show();
+                }
             }
 
             curQuestion++;
@@ -128,6 +134,13 @@ public class MainActivity extends AppCompatActivity {
                         getString(R.string.quiz_complete, score, questions.size()),
                         Toast.LENGTH_LONG).show();
                 submitAnswer.setEnabled(false);
+
+                SharedPreferences prefs = getSharedPreferences("settingsPrefs", MODE_PRIVATE);
+                int highScore = prefs.getInt("highScore", 0);
+                if (score > highScore) {
+                    prefs.edit().putInt("highScore", score).apply();
+                }
+
                 intent.putExtra("elapsedTime", elapsedTime);
                 intent.putExtra("userScore", score);
                 startActivity(intent);

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/settings_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#2B2A33"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/userName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Player name"
+        android:textSize="30sp"
+        android:textColor="#ff8c36" />
+
+    <EditText
+        android:id="@+id/editPlayerName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:hint="Enter your name"
+        android:inputType="textPersonName"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#888894"
+        android:backgroundTint="#42414d"
+        android:importantForAutofill="no" />
+
+    <CheckBox
+        android:id="@+id/checkAnswer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Show whether you were right or wrong"
+        android:textColor="#FFFFFF"
+        android:buttonTint="#ff8c36" />
+
+    <!-- NEW: language section -->
+    <TextView
+        android:id="@+id/languageLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Language"
+        android:textSize="20sp"
+        android:textColor="#ff8c36" />
+
+    <RadioGroup
+        android:id="@+id/languageGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/langEnglish"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="English"
+            android:textColor="#FFFFFF"
+            android:buttonTint="#ff8c36" />
+
+        <RadioButton
+            android:id="@+id/langVietnamese"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Vietnamese"
+            android:textColor="#FFFFFF"
+            android:buttonTint="#ff8c36" />
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/saveButton"
+        android:layout_width="220dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="#42414d"
+        android:textColor="#ff8c36"
+        android:text="Save" />
+
+</LinearLayout>
