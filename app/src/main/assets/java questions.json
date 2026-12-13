@@ -1,0 +1,51 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "prompt": "Is Java an object-oriented programming language?",
+      "answers": [
+        { "response": "True",  "correct": true },
+        { "response": "False", "correct": false }
+      ],
+      "hint": "Almost everything in this language is treated as an object, from lists to custom data types."
+    },
+    {
+      "id": 2,
+      "prompt": "How do you write comments in Java?",
+      "answers": [
+        { "response": "#",        "correct": false },
+        { "response": "//",       "correct": true },
+        { "response": "/* */",    "correct": false },
+        { "response": "<!-- -->", "correct": false }
+      ],
+      "hint": "Java comments involve slashes."
+    },
+    {
+      "id": 3,
+      "prompt": "Is a String a primitive data type?",
+      "answers": [
+        { "response": "Yes", "correct": false },
+        { "response": "No",  "correct": true }
+      ],
+      "hint": "Primitive types are the most basic built-in building blocks, storing single simple values directly in memory."
+    },
+    {
+      "id": 4,
+      "prompt": "How do you print Hello World?",
+      "answers": [
+        { "response": "System.out.println(\"Hello World\");", "correct": true },
+        { "response": "Print('Hello World')",                "correct": false }
+      ],
+      "hint": "Java uses double quotation marks."
+    },
+    {
+      "id": 5,
+      "prompt": "Does Java support multiple class inheritance, meaning a single class can directly extend multiple classes using the extends keyword?",
+      "answers": [
+        { "response": "True",  "correct": false },
+        { "response": "False", "correct": true }
+      ],
+      "hint": "Think about the difference between extending a class and implementing interfaces. Java treats them very differently."
+    }
+  ]
+}

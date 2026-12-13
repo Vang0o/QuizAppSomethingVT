@@ -12,6 +12,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
 
+import java.io.IOException;
+import java.io.InputStream;
+
 public class MainMenu extends AppCompatActivity {
 
     Button startQuizButton;
@@ -74,6 +77,7 @@ public class MainMenu extends AppCompatActivity {
         super.onResume();
         loadUserData();
     }
+
 
     private void loadUserData() {
         SharedPreferences prefs = getSharedPreferences("settingsPrefs", MODE_PRIVATE);

@@ -23,6 +23,14 @@ import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Locale;
 
@@ -49,6 +57,7 @@ public class MainActivity extends AppCompatActivity {
     private SpeechRecognizer speechRecognizer;
     private Intent recognizerIntent;
     private static final int PERMISSION_REQUEST_CODE = 101;
+    private static final String JAVA_QUESTIONS = "java questions.json";
 
 
     @Override
@@ -255,17 +264,26 @@ public class MainActivity extends AppCompatActivity {
 
     private void createQuestions() {
         questions = new ArrayList<>();
-        questions.add(new QuestionManager("Is Java an object-oriented programming language", new String[]{getString(R.string.answer_true), getString(R.string.answer_false)}, 0,
-                "Almost everything in this language is treated as an object, from lists to custom data types."));
-        questions.add(new QuestionManager("How do you write comments in java", new String[]{"#", "//", "/* */", "<!-- -->"}, 1,
-                "Java comments include slashes"));
-        questions.add(new QuestionManager("Is a String a primitive data type", new String[]{getString(R.string.answer_yes), getString(R.string.answer_no)}, 1,
-                "Primitive data types are the most basic, built-in building blocks of data that a programming language provides to store simple, single values directly in memory."));
-        questions.add(new QuestionManager("How do you print Hello World", new String[]{"System.out.println(\"Hello World\");", "Print('Hello World')"}, 0
-        ,"Java uses double quotations"));
-        questions.add(new QuestionManager("Java supports multiple class inheritance, meaning a single class can directly extend multiple classes using the extends keyword",
-                new String[]{getString(R.string.answer_true), getString(R.string.answer_false)}, 1,
-                "Think about the difference between extending a class and implementing interfaces. Java treats them very differently."));
+        //uses JSON parsing for questions
+        try {
+            parseQuestions(readAsset(JAVA_QUESTIONS));
+        } catch (IOException | JSONException e) {
+            e.printStackTrace();
+            Toast.makeText(this, "Could not load questions", Toast.LENGTH_LONG).show();
+        }
+
+        //old mehtod of adding questions
+//        questions.add(new QuestionManager("Is Java an object-oriented programming language", new String[]{getString(R.string.answer_true), getString(R.string.answer_false)}, 0,
+//                "Almost everything in this language is treated as an object, from lists to custom data types."));
+//        questions.add(new QuestionManager("How do you write comments in java", new String[]{"#", "//", "/* */", "<!-- -->"}, 1,
+//                "Java comments include slashes"));
+//        questions.add(new QuestionManager("Is a String a primitive data type", new String[]{getString(R.string.answer_yes), getString(R.string.answer_no)}, 1,
+//                "Primitive data types are the most basic, built-in building blocks of data that a programming language provides to store simple, single values directly in memory."));
+//        questions.add(new QuestionManager("How do you print Hello World", new String[]{"System.out.println(\"Hello World\");", "Print('Hello World')"}, 0
+//        ,"Java uses double quotations"));
+//        questions.add(new QuestionManager("Java supports multiple class inheritance, meaning a single class can directly extend multiple classes using the extends keyword",
+//                new String[]{getString(R.string.answer_true), getString(R.string.answer_false)}, 1,
+//                "Think about the difference between extending a class and implementing interfaces. Java treats them very differently."));
     }
 
     private void loadQuestion(int index) {
@@ -292,4 +310,52 @@ public class MainActivity extends AppCompatActivity {
         }
         myRadioGroup.clearCheck();
     }
+
+    private void parseQuestions(String json) throws JSONException {
+        JSONObject javaQuestions = new JSONObject(json);
+        JSONArray array = javaQuestions.getJSONArray("questions");
+
+        for(int i = 0; i < array.length(); i++) {
+            JSONObject curQuestion = array.getJSONObject(i);
+
+            String prompt = curQuestion.getString("prompt");
+            JSONArray answers = curQuestion.getJSONArray("answers");
+            String hint = curQuestion.optString("hint", "");
+
+            //converts jsonArray to string[]
+            String[] responses = new String[answers.length()];
+
+            int correctIndex = -1;
+            //finds correct index
+            for(int j = 0; j < answers.length(); j++) {
+                JSONObject answer = answers.getJSONObject(j);
+                responses[j] = answer.getString("response");
+                if(answer.getBoolean("correct")) {
+                    correctIndex = j;
+                }
+            }
+            questions.add(new QuestionManager(prompt, responses, correctIndex, hint));
+        }
+    }
+
+    private String readAsset(String fileName) throws IOException {
+        InputStream input = getAssets().open(fileName);
+        String text = streamToString(input);
+        input.close();
+        return text;
+    }
+
+    //imported from contactPicker lesson
+    private String streamToString(InputStream in) throws IOException {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        byte[] buffer = new byte[1024];
+        int count;
+        while ((count = in.read(buffer)) != -1) {
+            bytes.write(buffer, 0, count);
+        }
+        return new String(bytes.toByteArray(), StandardCharsets.UTF_8);
+    }
+
+
+
 }
