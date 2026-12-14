@@ -46,6 +46,61 @@
         { "response": "False", "correct": true }
       ],
       "hint": "Think about the difference between extending a class and implementing interfaces. Java treats them very differently."
+    },
+    {
+      "id": 6,
+      "prompt": "What is the value of 17 % 5?",
+      "answers": [
+        { "response": "2",    "correct": true },
+        { "response": "3",    "correct": false },
+        { "response": "3.4",  "correct": false },
+        { "response": "0",    "correct": false }
+      ],
+      "hint": "The % operator gives the remainder after division."
+    },
+    {
+      "id": 7,
+      "prompt": "What does this code store in x? int x = 7; x /= 2;",
+      "answers": [
+        { "response": "3.5", "correct": false },
+        { "response": "3",   "correct": true },
+        { "response": "4",   "correct": false },
+        { "response": "0",   "correct": false }
+      ],
+      "hint": "When both operands are ints, Java performs integer division and drops the decimal part."
+    },
+    {
+      "id": 8,
+      "prompt": "Which loop construct always executes its body at least once?",
+      "answers": [
+        { "response": "while loop",         "correct": false },
+        { "response": "for loop",           "correct": false },
+        { "response": "do-while loop",      "correct": true },
+        { "response": "enhanced for loop", "correct": false }
+      ],
+      "hint": "One loop checks its condition after the body runs, not before."
+    },
+    {
+      "id": 9,
+      "prompt": "How should you check whether two String variables s1 and s2 contain the same text?",
+      "answers": [
+        { "response": "s1 == s2",        "correct": false },
+        { "response": "s1.equals(s2)",   "correct": true },
+        { "response": "s1 = s2",        "correct": false },
+        { "response": "s1.compare(s2)", "correct": false }
+      ],
+      "hint": "== compares references (memory locations), not the characters inside the String."
+    },
+    {
+      "id": 10,
+      "prompt": "Which expression returns the number of elements in an ArrayList<String> named list?",
+      "answers": [
+        { "response": "list.length",   "correct": false },
+        { "response": "list.length()", "correct": false },
+        { "response": "list.size()",   "correct": true },
+        { "response": "list.count()",  "correct": false }
+      ],
+      "hint": "Arrays use the .length field (no parentheses), but ArrayLists use a method instead."
     }
   ]
 }

@@ -32,6 +32,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Locale;
 
 
@@ -84,6 +85,13 @@ public class MainActivity extends AppCompatActivity {
 
         timer.start();
         createQuestions();
+
+        SharedPreferences settingsPrefs = getSharedPreferences("settingsPrefs", MODE_PRIVATE);
+        boolean randomOrder = settingsPrefs.getBoolean("random_order", false);
+        if (randomOrder) {
+            Collections.shuffle(questions);
+        }
+
         loadQuestion(curQuestion);
 
         speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this);

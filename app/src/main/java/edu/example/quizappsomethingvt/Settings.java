@@ -18,6 +18,7 @@ public class Settings extends AppCompatActivity {
 
     private EditText editPlayerName;
     private CheckBox checkAnswer;
+    private CheckBox checkRandomOrder;
     private RadioGroup languageGroup;
     private RadioButton langEnglish;
     private RadioButton langVietnamese;
@@ -26,6 +27,7 @@ public class Settings extends AppCompatActivity {
     private static final String SETTINGS_PREFS = "settingsPrefs";
     private static final String NAME_KEY = "userName";
     private static final String SHOW_ANSWER_KEY = "show_answer";
+    private static final String RANDOM_ORDER_KEY = "random_order";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +37,7 @@ public class Settings extends AppCompatActivity {
 
         editPlayerName = findViewById(R.id.editPlayerName);
         checkAnswer = findViewById(R.id.checkAnswer);
+        checkRandomOrder = findViewById(R.id.checkRandomOrder);
         languageGroup = findViewById(R.id.languageGroup);
         langEnglish = findViewById(R.id.langEnglish);
         langVietnamese = findViewById(R.id.langVietnamese);
@@ -44,8 +47,11 @@ public class Settings extends AppCompatActivity {
         prefs = getSharedPreferences(SETTINGS_PREFS, MODE_PRIVATE);
         String savedName = prefs.getString(NAME_KEY, "");
         boolean savedShowAnswer = prefs.getBoolean(SHOW_ANSWER_KEY, true);
+        boolean savedRandomOrder = prefs.getBoolean(RANDOM_ORDER_KEY, false);
+
         editPlayerName.setText(savedName);
         checkAnswer.setChecked(savedShowAnswer);
+        checkRandomOrder.setChecked(savedRandomOrder);
 
         LocaleListCompat currentLocales = AppCompatDelegate.getApplicationLocales();
         boolean isVietnamese = !currentLocales.isEmpty() && currentLocales.toLanguageTags().contains("vi");
@@ -69,6 +75,7 @@ public class Settings extends AppCompatActivity {
         SharedPreferences.Editor editor = prefs.edit();
         editor.putString(NAME_KEY, name);
         editor.putBoolean(SHOW_ANSWER_KEY, checkAnswer.isChecked());
+        editor.putBoolean(RANDOM_ORDER_KEY, checkRandomOrder.isChecked());
         editor.apply();
 
         Toast.makeText(this, "Settings saved", Toast.LENGTH_SHORT).show();

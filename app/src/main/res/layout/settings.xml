@@ -36,6 +36,15 @@
         android:textColor="#FFFFFF"
         android:buttonTint="#ff8c36" />
 
+    <CheckBox
+        android:id="@+id/checkRandomOrder"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Show questions in random order"
+        android:textColor="#FFFFFF"
+        android:buttonTint="#ff8c36" />
+
     <!-- NEW: language section -->
     <TextView
         android:id="@+id/languageLabel"
