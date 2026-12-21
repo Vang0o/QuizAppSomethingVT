@@ -18,8 +18,8 @@ import java.io.InputStream;
 public class MainMenu extends AppCompatActivity {
 
     Button startQuizButton;
-    Button changeLanguageButton;
     Button settings;
+    Button leaderboardButton;
     TextView greetingTextView;
     TextView highScoreTextView;
 
@@ -30,8 +30,8 @@ public class MainMenu extends AppCompatActivity {
         setContentView(R.layout.main_menu);
 
         startQuizButton = findViewById(R.id.startQuizButton);
-        changeLanguageButton = findViewById(R.id.changeLanguageButton);
         settings = findViewById(R.id.settingsButton);
+        leaderboardButton = findViewById(R.id.leaderboardButton);
         greetingTextView = findViewById(R.id.greetingTextView);
         highScoreTextView = findViewById(R.id.highScoreTextView);
 
@@ -43,31 +43,14 @@ public class MainMenu extends AppCompatActivity {
             startActivity(intent);
         });
 
-        changeLanguageButton.setOnClickListener(v2 -> {
-            LocaleListCompat currentLocales = AppCompatDelegate.getApplicationLocales();
-            boolean isVietnamese = !currentLocales.isEmpty() && currentLocales.toLanguageTags().contains("vi");
-            String languageTag;
-
-            if (isVietnamese) {
-                languageTag = "en-US";
-                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(languageTag));
-            } else {
-                languageTag = "vi-VN";
-                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(languageTag));
-            }
-
-            // Prepare the RecognizerIntent
-            Intent speechIntent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
-            speechIntent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-            speechIntent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag);
-            speechIntent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak now...");
-
-            startActivity(speechIntent);
-        });
-
         settings.setOnClickListener(v3 -> {
             Intent intent1 = new Intent(MainMenu.this, Settings.class);
             startActivity(intent1);
+        });
+
+        leaderboardButton.setOnClickListener(v -> {
+            Intent intentLeaderboard = new Intent(MainMenu.this, Leaderboard.class);
+            startActivity(intentLeaderboard);
         });
 
     }
@@ -90,6 +73,6 @@ public class MainMenu extends AppCompatActivity {
             greetingTextView.setText("Hello, " + name + "!");
         }
 
-        highScoreTextView.setText("High Score: " + highScore + "/5");
+        highScoreTextView.setText("High Score: " + highScore + "/10");
     }
 }

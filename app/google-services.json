@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "757606717702",
+    "firebase_url": "https://customersync-2e43c-default-rtdb.firebaseio.com",
+    "project_id": "customersync-2e43c",
+    "storage_bucket": "customersync-2e43c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:757606717702:android:8c30b7125e3275485be687",
+        "android_client_info": {
+          "package_name": "edu.example.quizappsomethingvt"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4Y7AtjLvK94H7EBfCSgiQLQyQ3bQeZpw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:757606717702:android:01278eae74a0ce635be687",
+        "android_client_info": {
+          "package_name": "org.codeintheschools.customersync"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4Y7AtjLvK94H7EBfCSgiQLQyQ3bQeZpw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

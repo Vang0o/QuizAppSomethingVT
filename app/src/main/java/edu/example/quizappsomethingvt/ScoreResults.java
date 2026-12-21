@@ -32,7 +32,7 @@ public class ScoreResults extends AppCompatActivity {
         Intent intent = getIntent();
         int score = intent.getIntExtra("userScore", 0);
         long timeMs = intent.getLongExtra("elapsedTime", 0);
-        int total = 5;
+        int total = intent.getIntExtra("totalQuestions", 10);
         long timeSeconds = Math.round(timeMs / 1000.0);
 
         ScoreDisplay = findViewById(R.id.ScoreDisplay);

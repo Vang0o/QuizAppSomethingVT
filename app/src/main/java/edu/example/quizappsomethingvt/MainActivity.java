@@ -17,6 +17,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
@@ -33,7 +34,13 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
+
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ServerValue;
 
 
 public class MainActivity extends AppCompatActivity {
@@ -154,12 +161,41 @@ public class MainActivity extends AppCompatActivity {
 
                 SharedPreferences prefs = getSharedPreferences("settingsPrefs", MODE_PRIVATE);
                 int highScore = prefs.getInt("highScore", 0);
-                if (score > highScore) {
+                if (score >= highScore) {
                     prefs.edit().putInt("highScore", score).apply();
+                    Toast.makeText(MainActivity.this, "New high score achieved!", Toast.LENGTH_SHORT).show();
                 }
+
+                String playerName = prefs.getString("userName", "Player");
+                if (playerName.trim().isEmpty()) {
+                    playerName = "Player";
+                }
+                //adds score to leaderboard database with name time score
+                long timeSeconds = Math.round(elapsedTime / 1000.0);
+
+                FirebaseDatabase database = FirebaseDatabase.getInstance();
+                DatabaseReference scoresRef = database.getReference("highScores").push();
+
+                Map<String, Object> scoreData = new HashMap<>();
+                scoreData.put("name", playerName);
+                scoreData.put("score", score);
+                scoreData.put("total", questions.size());
+                scoreData.put("elapsedTimeSeconds", timeSeconds);
+                scoreData.put("timestamp", ServerValue.TIMESTAMP); //when the user scored it
+
+                scoresRef.setValue(scoreData)
+                        .addOnSuccessListener(aVoid -> {
+                            Log.d("QuizApp", "Score successfully written to Realtime Database");
+                            Toast.makeText(MainActivity.this, "Score saved to leaderboard!", Toast.LENGTH_SHORT).show();
+                        })
+                        .addOnFailureListener(e -> {
+                            Log.e("QuizApp", "Error writing score to Realtime Database", e);
+                            Toast.makeText(MainActivity.this, "Failed to save score: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                        });
 
                 intent.putExtra("elapsedTime", elapsedTime);
                 intent.putExtra("userScore", score);
+                intent.putExtra("totalQuestions", questions.size());
                 startActivity(intent);
             }
         });

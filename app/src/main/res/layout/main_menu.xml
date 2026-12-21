@@ -38,7 +38,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="8dp"
-        android:text="High Score: 0/5"
+        android:text="High Score: 0/10"
         android:textSize="18sp"
         android:textColor="#ff8c36" />
 
@@ -51,17 +51,6 @@
         android:backgroundTint="#42414d"
         android:textColor="#ff8c36"
         android:text="@string/start_quiz" />
-
-    <Button
-        android:id="@+id/changeLanguageButton"
-        android:layout_width="220dp"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="16dp"
-        android:backgroundTint="#42414d"
-        android:textColor="#ff8c36"
-        android:text="@string/change_language" />
-
     <Button
         android:id="@+id/settingsButton"
         android:layout_width="220dp"
@@ -71,5 +60,15 @@
         android:backgroundTint="#42414d"
         android:textColor="#ff8c36"
         android:text="Settings" />
+
+    <Button
+        android:id="@+id/leaderboardButton"
+        android:layout_width="220dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="#42414d"
+        android:textColor="#ff8c36"
+        android:text="Leaderboard" />
 
 </LinearLayout>
