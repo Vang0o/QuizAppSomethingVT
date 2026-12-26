@@ -45,9 +45,7 @@
         android:textColor="#FFFFFF"
         android:buttonTint="#ff8c36" />
 
-    <!-- NEW: language section -->
     <TextView
-        android:id="@+id/languageLabel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
@@ -77,6 +75,33 @@
             android:textColor="#FFFFFF"
             android:buttonTint="#ff8c36" />
     </RadioGroup>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Quiz Selection"
+        android:textSize="20sp"
+        android:textColor="#ff8c36" />
+
+    <ListView
+        android:id="@+id/quizListView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="#42414d"
+        android:dividerHeight="1dp"
+        />
+
+    <Button
+        android:id="@+id/importButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="#42414d"
+        android:textColor="#ff8c36"
+        android:text="Import Quiz" />
 
     <Button
         android:id="@+id/saveButton"

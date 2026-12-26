@@ -21,6 +21,7 @@ public class ScoreResults extends AppCompatActivity {
     TextView ScoreDisplay;
     EditText enterEmail;
     Button emailButton;
+    Button backButton;
 
 
     @Override
@@ -38,6 +39,7 @@ public class ScoreResults extends AppCompatActivity {
         ScoreDisplay = findViewById(R.id.ScoreDisplay);
         enterEmail = findViewById(R.id.enterEmail);
         emailButton = findViewById(R.id.emailButton);
+        backButton = findViewById(R.id.backButton);
 
         ScoreDisplay = findViewById(R.id.ScoreDisplay);
         ScoreDisplay.setText(getString(R.string.score_line, score, total, timeSeconds));
@@ -61,5 +63,13 @@ public class ScoreResults extends AppCompatActivity {
                 Toast.makeText(this, "No email app found on this device", Toast.LENGTH_SHORT).show();
             }
         });
+
+        backButton.setOnClickListener(v -> {
+            Intent menuIntent = new Intent(ScoreResults.this, MainMenu.class);
+            menuIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(menuIntent);
+            finish();
+        });
+
         }
     }

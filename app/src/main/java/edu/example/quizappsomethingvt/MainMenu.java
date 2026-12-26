@@ -22,6 +22,7 @@ public class MainMenu extends AppCompatActivity {
     Button leaderboardButton;
     TextView greetingTextView;
     TextView highScoreTextView;
+    private String selectedQuiz = "java questions.json";
 
     @Override
     protected void onCreate(Bundle savedInstanceData) {
@@ -40,6 +41,7 @@ public class MainMenu extends AppCompatActivity {
         Intent intent = new Intent(MainMenu.this, MainActivity.class);
 
         startQuizButton.setOnClickListener(v -> {
+            intent.putExtra("selected_quiz", selectedQuiz);
             startActivity(intent);
         });
 
@@ -74,5 +76,10 @@ public class MainMenu extends AppCompatActivity {
         }
 
         highScoreTextView.setText("High Score: " + highScore + "/10");
+
+        // Read the user selected quiz (defaults to "java questions.json")
+        selectedQuiz = prefs.getString("selected_quiz", "java questions.json");
+
+
     }
 }

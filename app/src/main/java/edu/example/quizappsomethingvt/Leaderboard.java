@@ -51,17 +51,20 @@ public class Leaderboard extends AppCompatActivity {
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 scoreList.clear();
                 for (DataSnapshot child : snapshot.getChildren()) {
-                    String name = child.child("name").getValue(String.class);
-                    Integer score = child.child("score").getValue(Integer.class);
-                    Integer total = child.child("total").getValue(Integer.class);
-                    Long time = child.child("elapsedTimeSeconds").getValue(Long.class);
+                    // Read using the ArrayList index numbers as Strings
+                    String name = child.child("0").getValue(String.class);
+                    Integer score = child.child("1").getValue(Integer.class);
+                    Integer total = child.child("2").getValue(Integer.class);
+                    Long time = child.child("3").getValue(Long.class);
+                    String quizType = child.child("4").getValue(String.class);
 
                     if (name == null) name = "Player";
                     if (score == null) score = 0;
                     if (total == null) total = 10;
                     if (time == null) time = 0L;
+                    if (quizType == null) quizType = "Unknown";
 
-                    scoreList.add(new ScoreEntry(name, score, total, time));
+                    scoreList.add(new ScoreEntry(name, score, total, time, quizType));
                 }
 
                 // Sort by score descending, then time ascending
@@ -88,18 +91,20 @@ public class Leaderboard extends AppCompatActivity {
         int score;
         int total;
         long timeSeconds;
+        String quizType;
 
-        public ScoreEntry(String name, int score, int total, long timeSeconds) {
+        public ScoreEntry(String name, int score, int total, long timeSeconds, String quizType) {
             this.name = name;
             this.score = score;
             this.total = total;
             this.timeSeconds = timeSeconds;
+            this.quizType = quizType;
         }
 
         @NonNull
         @Override
         public String toString() {
-            return name + " — Score: " + score + "/" + total + " (" + timeSeconds + "s)";
+            return name + " [" + quizType + "] - " + score + "/" + total + " (" + timeSeconds + "s)";
         }
     }
 }

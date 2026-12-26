@@ -34,9 +34,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.Locale;
-import java.util.Map;
 
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
@@ -67,6 +65,8 @@ public class MainActivity extends AppCompatActivity {
     private static final int PERMISSION_REQUEST_CODE = 101;
     private static final String JAVA_QUESTIONS = "java questions.json";
 
+    String selectedQuiz;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -89,6 +89,12 @@ public class MainActivity extends AppCompatActivity {
         curQuestion = 0;
 
         Intent intent = new Intent(MainActivity.this, ScoreResults.class);
+
+        // Retrieve selected quiz from Intent or SharedPreferences
+        selectedQuiz = getIntent().getStringExtra("selected_quiz");
+        if (selectedQuiz == null) {
+            selectedQuiz = getSharedPreferences("settingsPrefs", MODE_PRIVATE).getString("selected_quiz", JAVA_QUESTIONS);
+        }
 
         timer.start();
         createQuestions();
@@ -176,12 +182,14 @@ public class MainActivity extends AppCompatActivity {
                 FirebaseDatabase database = FirebaseDatabase.getInstance();
                 DatabaseReference scoresRef = database.getReference("highScores").push();
 
-                Map<String, Object> scoreData = new HashMap<>();
-                scoreData.put("name", playerName);
-                scoreData.put("score", score);
-                scoreData.put("total", questions.size());
-                scoreData.put("elapsedTimeSeconds", timeSeconds);
-                scoreData.put("timestamp", ServerValue.TIMESTAMP); //when the user scored it
+                ArrayList<Object> scoreData = new ArrayList<>();
+                scoreData.add(playerName);
+                scoreData.add(score);
+                scoreData.add(questions.size());
+                scoreData.add(timeSeconds);
+                scoreData.add(selectedQuiz);
+                scoreData.add(ServerValue.TIMESTAMP); //when the user scored it
+
 
                 scoresRef.setValue(scoreData)
                         .addOnSuccessListener(aVoid -> {
@@ -310,13 +318,13 @@ public class MainActivity extends AppCompatActivity {
         questions = new ArrayList<>();
         //uses JSON parsing for questions
         try {
-            parseQuestions(readAsset(JAVA_QUESTIONS));
+            parseQuestions(readAsset(selectedQuiz));
         } catch (IOException | JSONException e) {
             e.printStackTrace();
             Toast.makeText(this, "Could not load questions", Toast.LENGTH_LONG).show();
         }
 
-        //old mehtod of adding questions
+//        old mehtod of adding questions
 //        questions.add(new QuestionManager("Is Java an object-oriented programming language", new String[]{getString(R.string.answer_true), getString(R.string.answer_false)}, 0,
 //                "Almost everything in this language is treated as an object, from lists to custom data types."));
 //        questions.add(new QuestionManager("How do you write comments in java", new String[]{"#", "//", "/* */", "<!-- -->"}, 1,
